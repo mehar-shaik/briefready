@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BriefReady — Zero-Assumption Project Brief Reviewer</title>
+    <meta
+      name="description"
+      content="Zero-Assumption Project Brief Reviewer — Turning informal client requests into evidence-backed briefs, deliverables checklists, and prioritized clarification questions."
+    />
+    <meta property="og:title" content="BriefReady — Zero-Assumption Project Brief Reviewer" />
+    <meta
+      property="og:description"
+      content="Zero-Assumption Project Brief Reviewer — Turning informal client requests into evidence-backed briefs, deliverables checklists, and prioritized clarification questions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('briefready_theme_v3');
+          var theme = saved === 'dark' || saved === 'bright' ? saved : 'bright';
+          var isDark = theme === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'only light';
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.dataset.theme = 'bright';
+          document.documentElement.style.colorScheme = 'only light';
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-canvas)] text-[var(--ink-primary)] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Zero-Assumption Project Brief Reviewer — Turning informal client requests into evidence-backed briefs, deliverables checklists, and prioritized clarification questions.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

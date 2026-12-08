@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  /* Bright Mode — Crisp Luminous Studio Paper (high-contrast bright canvas & white surfaces) */
+  --bg-canvas: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f2f6fb;
+  --bg-inset: #edf2f8;
+  --bg-shell: #ffffff;
+  --bg-shell-translucent: rgba(255, 255, 255, 0.84);
+  --bg-shell-hover: #f1f5f9;
+
+  /* Calm Bright Backdrop — Crisp Studio Paper & Soft Architectural Light */
+  --backdrop-base: linear-gradient(165deg, #f8fbff 0%, #f3f7fc 48%, #eef4f7 100%);
+  --backdrop-wash-1: radial-gradient(circle at 32% 30%, rgba(96, 165, 250, 0.14), rgba(147, 197, 253, 0.05) 52%, transparent 74%);
+  --backdrop-wash-2: radial-gradient(circle at 64% 32%, rgba(52, 211, 153, 0.1), rgba(110, 231, 183, 0.035) 50%, transparent 74%);
+  --backdrop-wash-3: radial-gradient(circle at 50% 68%, rgba(148, 163, 184, 0.1), rgba(226, 232, 240, 0.04) 48%, transparent 72%);
+  --backdrop-plane-ink: rgba(148, 163, 184, 0.11);
+  --backdrop-contour-ink: rgba(51, 88, 138, 0.12);
+  --backdrop-grain-opacity: 0.02;
+
+  --border-hairline: #dfe6f0;
+  --border-strong: #c8d3e3;
+  --border-shell: #e2e8f0;
+
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-shell: #0f172a;
+  --ink-shell-muted: #475569;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: #eff6ff;
+  --accent-soft-ink: #1d4ed8;
+
+  --status-ok: #047857;
+  --status-ok-solid: #059669;
+  --status-ok-bg: #ecfdf5;
+  --status-ok-border: #a7f3d0;
+
+  --status-warn: #b45309;
+  --status-warn-bg: #fffbeb;
+  --status-warn-border: #fcd34d;
+
+  --status-risk: #be123c;
+  --status-risk-solid: #e11d48;
+  --status-risk-bg: #fff1f2;
+  --status-risk-border: #fecdd3;
+
+  /* Code / API terminal surfaces stay crisp dark console in both themes */
+  --bg-code: #14171d;
+  --bg-code-hover: #1f242e;
+  --border-code: #2a303c;
+  --ink-code: #edf2f7;
+  --ink-code-muted: #94a3b8;
+}
+
+html.dark {
+  /* Dark Mode — Cool Midnight Fjord & Immersive Arctic Twilight */
+  --bg-canvas: #070b14;
+  --bg-surface: rgba(14, 21, 35, 0.88);
+  --bg-surface-hover: rgba(22, 32, 52, 0.94);
+  --bg-inset: rgba(9, 14, 25, 0.92);
+  --bg-shell: #080d18;
+  --bg-shell-translucent: rgba(8, 13, 24, 0.82);
+  --bg-shell-hover: #141e33;
+
+  /* Professional Calm Abstract Dark Backdrop — Matte Obsidian Slate, Quiet Sapphire & Mineral Steel */
+  --backdrop-base: linear-gradient(162deg, #060911 0%, #0a101d 44%, #0c1424 76%, #070b14 100%);
+  --backdrop-wash-1: radial-gradient(ellipse 68% 60% at 20% 18%, rgba(59, 130, 246, 0.13), rgba(30, 58, 138, 0.05) 52%, transparent 76%);
+  --backdrop-wash-2: radial-gradient(ellipse 64% 58% at 82% 20%, rgba(45, 212, 191, 0.085), rgba(15, 118, 110, 0.03) 50%, transparent 76%);
+  --backdrop-wash-3: radial-gradient(ellipse 74% 52% at 48% 90%, rgba(100, 116, 139, 0.11), rgba(51, 65, 85, 0.04) 52%, transparent 76%);
+  --backdrop-plane-ink: rgba(148, 163, 184, 0.07);
+  --backdrop-contour-ink: rgba(148, 184, 224, 0.14);
+  --backdrop-grain-opacity: 0.025;
+
+  --border-hairline: rgba(148, 163, 184, 0.15);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --border-shell: rgba(148, 163, 184, 0.14);
+
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #a8b6ca;
+  --ink-muted: #7c8da6;
+  --ink-shell: #f1f5f9;
+  --ink-shell-muted: #94a3b8;
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.2);
+  --accent-soft-ink: #93c5fd;
+
+  --status-ok: #34d399;
+  --status-ok-solid: #059669;
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-ok-border: rgba(52, 211, 153, 0.3);
+
+  --status-warn: #fbbf24;
+  --status-warn-bg: rgba(245, 158, 11, 0.13);
+  --status-warn-border: rgba(251, 191, 36, 0.32);
+
+  --status-risk: #fb7185;
+  --status-risk-solid: #e11d48;
+  --status-risk-bg: rgba(244, 63, 94, 0.13);
+  --status-risk-border: rgba(251, 113, 133, 0.32);
+
+  --bg-code: #0a0f1a;
+  --bg-code-hover: #141d2f;
+  --border-code: rgba(148, 163, 184, 0.16);
+  --ink-code: #e6edf3;
+  --ink-code-muted: #8fa1b9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    /* 'only light' prevents browser Auto Dark Mode from inverting Bright mode */
+    color-scheme: only light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* Themed browser surfaces: selection, caret, underline offset, focus ring */
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    caret-color: var(--accent);
+  }
+
+  select option {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  a,
+  button {
+    text-underline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  input,
+  textarea,
+  select {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 140ms;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pane-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.pane-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@keyframes quoteFocusFlash {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+  65% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+@keyframes rowArrivalGlow {
+  0% {
+    background-color: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+  }
+  100% {
+    background-color: var(--bg-surface);
+  }
+}
+
+@keyframes calmDriftPrimary {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(2%, 1.4%, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes calmDriftSecondary {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(-2%, 1.8%, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes calmDriftHorizon {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(1.2%, -1.4%, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+.calm-bg-base {
+  background: var(--backdrop-base);
+}
+
+.calm-wash-primary {
+  background: var(--backdrop-wash-1);
+  animation: calmDriftPrimary 34s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.calm-wash-secondary {
+  background: var(--backdrop-wash-2);
+  animation: calmDriftSecondary 42s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.calm-wash-horizon {
+  background: var(--backdrop-wash-3);
+  animation: calmDriftHorizon 48s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.calm-abstract-art {
+  opacity: 1;
+}
+
+.calm-grain {
+  opacity: var(--backdrop-grain-opacity);
+}
+
+.highlight-flash {
+  animation: quoteFocusFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row-arrival-flash {
+  animation: rowArrivalGlow 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .calm-wash-primary,
+  .calm-wash-secondary,
+  .calm-wash-horizon,
+  .highlight-flash,
+  .row-arrival-flash {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #111317 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

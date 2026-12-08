@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T07:43:00Z",
+  "title": "Design System: BriefReady",
+  "extensions": {
+    "colorMeta": {
+      "studio-cobalt": {
+        "role": "primary",
+        "displayName": "Studio Cobalt",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#0f2363", "#163594", "#1e40af", "#1d4ed8", "#3b82f6", "#60a5fa", "#93c5fd", "#dde7fb"]
+      },
+      "mineral-chalk": {
+        "role": "neutral",
+        "displayName": "Mineral Chalk",
+        "canonical": "#ebeff3",
+        "tonalRamp": ["#121c26", "#223344", "#435464", "#5d6f80", "#8ea1b4", "#b6c3cf", "#d2dae2", "#ebeff3"]
+      },
+      "drafting-surface": {
+        "role": "neutral",
+        "displayName": "Drafting Surface",
+        "canonical": "#f5f7f9",
+        "tonalRamp": ["#18222c", "#263442", "#435464", "#6e8193", "#9fb0c0", "#cbd4dd", "#e3e8ee", "#f5f7f9"]
+      },
+      "slate-shell": {
+        "role": "neutral",
+        "displayName": "Slate Shell",
+        "canonical": "#14202c",
+        "tonalRamp": ["#080d12", "#0d131a", "#14202c", "#1e2f40", "#2f4358", "#50677e", "#879cb0", "#cbd7e3"]
+      },
+      "verified-emerald": {
+        "role": "semantic",
+        "displayName": "Verified Emerald",
+        "canonical": "#0f7651",
+        "tonalRamp": ["#0a3d2a", "#0d593d", "#0f7651", "#109465", "#24b882", "#34d399", "#86e5c0", "#e3f4ec"]
+      },
+      "amber-draft": {
+        "role": "semantic",
+        "displayName": "Amber Draft",
+        "canonical": "#a6520a",
+        "tonalRamp": ["#4d2404", "#783a07", "#a6520a", "#cc6b14", "#e58e26", "#fbbf24", "#f5d78e", "#fbf1df"]
+      },
+      "crimson-risk": {
+        "role": "semantic",
+        "displayName": "Crimson Risk",
+        "canonical": "#be123c",
+        "tonalRamp": ["#57091d", "#880e2c", "#be123c", "#e11d48", "#f43f5e", "#fb7185", "#f6a6b8", "#fbe8ed"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Primary hero title on Desk Home." },
+      "headline": { "displayName": "Headline", "purpose": "Top-level headings for studio routes." },
+      "title": { "displayName": "Title", "purpose": "Pane headers and ledger section titles." },
+      "body": { "displayName": "Body", "purpose": "Verbatim client transcripts and concise explanations." },
+      "label": { "displayName": "Label / Mono", "purpose": "Grades, tabular scores, scope ticks, and API payloads." }
+    },
+    "shadows": [
+      { "name": "modal-sheet", "value": "0 20px 50px rgba(10, 16, 24, 0.28)", "purpose": "Elevation for Sign-Off Sheet and Command Palette dialogs." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Fast 140ms state transitions on interactive controls and rule locks." },
+      { "name": "duration-fast", "value": "140ms", "purpose": "Button hovers, tab switches, and inline lock toggles." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Cobalt call to action for opening a desk, locking an answer, or running a scan.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Open Desk</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--accent, #1d4ed8); color: var(--accent-ink, #f8fafc); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 600; padding: 8px 16px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: background 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #1e40af); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-bordered secondary action on Drafting Surface.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Copy 4 Qs</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-surface, #f5f7f9); color: var(--ink-primary, #121c26); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--border-hairline, #d2dae2); border-radius: 6px; cursor: pointer; transition: background 140ms, border-color 140ms; } .ds-btn-secondary:hover { background: var(--bg-surface-hover, #edf1f5); border-color: var(--border-strong, #b6c3cf); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Slate Shell Navigation",
+      "kind": "nav",
+      "refersTo": "nav-shell",
+      "description": "Committed dark Slate Shell top bar with crisp 2px Cobalt active underline.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">BriefReady</span><div class=\"ds-nav-links\"><a class=\"ds-nav-link ds-nav-active\" href=\"#\">Desk</a><a class=\"ds-nav-link\" href=\"#\">Inbox Triage</a><a class=\"ds-nav-link\" href=\"#\">Guardrails</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 20px; background: var(--bg-shell, #14202c); color: var(--ink-shell, #f2f6fa); border-bottom: 1px solid var(--border-shell, #223344); font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-nav-brand { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; } .ds-nav-links { display: flex; gap: 20px; height: 100%; align-items: center; } .ds-nav-link { display: inline-flex; align-items: center; height: 100%; font-size: 13px; font-weight: 500; color: var(--ink-shell-muted, #9eb0c2); text-decoration: none; border-bottom: 2px solid transparent; transition: color 140ms; } .ds-nav-link:hover { color: var(--ink-shell, #f2f6fa); } .ds-nav-active { color: var(--ink-shell, #f2f6fa); border-bottom-color: #60a5fa; }"
+    },
+    {
+      "name": "Specification Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Hairline-stroked text field with Cobalt caret and keyboard focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Lock confirmed client answer...\" />",
+      "css": ".ds-input { width: 100%; background: var(--bg-surface, #f5f7f9); color: var(--ink-primary, #121c26); caret-color: var(--accent, #1d4ed8); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 13.5px; padding: 8px 12px; border: 1px solid var(--border-hairline, #d2dae2); border-radius: 6px; transition: border-color 140ms; } .ds-input::placeholder { color: var(--ink-muted, #5d6f80); } .ds-input:focus { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 1px; border-color: var(--accent, #1d4ed8); }"
+    },
+    {
+      "name": "6-Slot Precision Scope Ruler",
+      "kind": "custom",
+      "refersTo": "surface-panel",
+      "description": "Signature 6-column hairline ruler showing verified, vague, or missing status across all 6 essential brief dimensions.",
+      "html": "<div class=\"ds-ruler\"><div class=\"ds-slot ds-ok\"><span class=\"ds-bar\"></span><span class=\"ds-name\">Project</span><span class=\"ds-state\">Locked</span></div><div class=\"ds-slot ds-warn\"><span class=\"ds-bar\"></span><span class=\"ds-name\">Pages</span><span class=\"ds-state\">Vague</span></div><div class=\"ds-slot ds-risk\"><span class=\"ds-bar\"></span><span class=\"ds-name\">Deadline</span><span class=\"ds-state\">Missing</span></div></div>",
+      "css": ".ds-ruler { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg-surface, #f5f7f9); border: 1px solid var(--border-hairline, #d2dae2); border-radius: 8px; overflow: hidden; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-slot { padding: 10px 12px; border-right: 1px solid var(--border-hairline, #d2dae2); display: flex; flex-direction: column; gap: 4px; } .ds-slot:last-child { border-right: none; } .ds-bar { height: 3px; width: 100%; border-radius: 1px; } .ds-ok .ds-bar { background: var(--status-ok, #0f7651); } .ds-warn .ds-bar { background: var(--status-warn, #a6520a); } .ds-risk .ds-bar { background: var(--status-risk, #be123c); } .ds-name { font-size: 12px; font-weight: 600; color: var(--ink-primary, #121c26); } .ds-state { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-muted, #5d6f80); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Mineral Studio Specification Desk",
+    "overview": "BriefReady is a focused pre-quote workspace modeled after an architectural drafting desk and a calm editorial ledger. Instead of floating cards over bright white or neon-lit dark dashboards, every screen rests on tinted cool mineral grounds — Mineral Chalk in Bright mode and Deep Mineral Fjord in Dark mode — anchored at the top by a committed dark Slate Shell navigation bar. Content is organized with single-elevation hairline borders, clean horizontal dividers, and disciplined tabular typography so freelancers can spot missing scope, vague client wording, and quote risk in seconds.",
+    "keyCharacteristics": [
+      "Tinted cool mineral grounds (never pure #FFFFFF or #000000) with high-contrast dark slate ink",
+      "Single committed dark Slate Shell navigation bar paired with crisp 2px active rules",
+      "Hairline-divided specification ledgers instead of stacked, shadowed card walls",
+      "Signature 6-Slot Precision Scope Ruler replacing circular gauges across Desk Home and Scope Desk",
+      "Dual-mode semantic CSS custom properties with synchronized bright and dark contrast parity"
+    ],
+    "rules": [
+      {
+        "name": "The One-Accent Rule",
+        "body": "Studio Cobalt appears only on interactive primary actions, active route indicators, and keyboard focus states — never as decorative backgrounds or static badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grounded Contrast Rule",
+        "body": "Pure white (#FFFFFF) and pure black (#000000) are never used for screen backgrounds; every surface steps subtly within the cool mineral slate ramp.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numeric Rule",
+        "body": "Every grade, readiness percentage, finding count, and benchmark accuracy readout uses JetBrains Mono with font-variant-numeric: tabular-nums so live solve transitions never jitter horizontally.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Elevation Ledger Rule",
+        "body": "Never stack rounded cards inside rounded cards. Group related items inside one bordered Drafting Surface container separated by 1px divide-y or divide-x hairlines.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reference semantic CSS custom properties (--bg-canvas, --bg-surface, --border-hairline, --ink-primary, --accent) across every component so Bright and Dark modes stay perfectly synchronized.",
+      "Do use hairline-divided ledgers (divide-y divide-[var(--border-hairline)]) for lists of findings, leads, guardrails, and benchmark cases.",
+      "Do keep JetBrains Mono with tabular-nums on every score, letter grade, delta, and counter.",
+      "Do use the 6-Slot Precision Scope Ruler whenever summarizing brief readiness."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above display headlines, decorative grid backgrounds, ambient blur-3xl blobs, or glassmorphic backdrop-blur panels.",
+      "Don't introduce circular SVG progress rings or standalone 3-card feature grids with repeating icon boxes.",
+      "Don't pair thick 2px accent borders with rounded corners on badges or inline highlights.",
+      "Don't hardcode #FFFFFF, #000000, or legacy hex values inside component markup."
+    ]
+  }
+}
